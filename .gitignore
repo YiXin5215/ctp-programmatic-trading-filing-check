@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 扫描产物（由 audit_scan.py 生成，不入库）
+报备自查/
+audit_result.json
+判定记录.json
+多程序功能对照矩阵.md
+
+# 运行数据与临时文件（禁止入库）
+*.db
+*.sqlite3
+*.log
+
+# 私有部分（不随仓库分发）
+references/judgment-local.md
+
+# 截图与临时文件
+.screenshots/
+.tmp/
