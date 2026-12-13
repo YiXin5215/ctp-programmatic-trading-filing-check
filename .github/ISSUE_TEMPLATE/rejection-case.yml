@@ -1,0 +1,91 @@
+name: 驳回案例上报
+description: 报备时被柜台或受理方指出的功能缺项，用于沉淀判定口径
+title: "[驳回] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交前请脱敏**：不要出现客户名称、账号、资金量、具体合约代码、柜台厂商名称、内部系统编号。
+        本模板收集的是"哪一项被判不合格、为什么"，不是完整业务细节。
+
+        本仓库是技术自查工具，不构成合规结论，也不对个案能否通过报备作出判断。
+
+  - type: dropdown
+    id: item
+    attributes:
+      label: 涉及清单编号
+      description: 选择被指出的功能项，多项请分别提交，便于归档
+      options:
+        - F-IF-01 登录认证
+        - F-IF-02 基础交易功能
+        - F-MN-01 系统连接异常监测
+        - F-MN-02 报撤单笔数监测
+        - F-MN-03 重复报单监测
+        - F-TH-01 报单笔数阈值
+        - F-TH-02 报撤单阈值预警
+        - F-ER-01 交易指令检查
+        - F-ER-02 错误提示
+        - F-EM-01 暂停交易
+        - F-EM-02 批量撤单
+        - F-LG-01 交易日志
+        - F-LG-02 系统运行日志
+        - F-LG-03 监测日志
+        - F-LG-04 错误提示日志
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shape
+    attributes:
+      label: 程序形态
+      description: 便于判断该结论是否与接入方式相关
+      options:
+        - 直连投资者
+        - 中继多对多
+        - 中继一对多
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: finding
+    attributes:
+      label: 柜台或受理方指出的问题
+      description: 尽量保留原话，说明他们认为"哪一点不满足"
+      placeholder: 例如：批量撤单把部分成交的单子整单撤了，要求只撤剩余量
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际实现与预期
+      description: 你们原本是怎么实现的，被指出的差距在哪
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据（脱敏后）
+      description: 日志片段、接口返回、界面截图描述均可，隐去账号与合约
+    validations:
+      required: false
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: 处置方式
+      description: 改了什么、复测是否通过
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 内容已脱敏，不含客户信息、账号、合约代码与柜台厂商名称
+          required: true
+        - label: 理解本仓库仅作技术参考，不构成合规结论
+          required: true
